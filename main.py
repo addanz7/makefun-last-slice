@@ -6,7 +6,7 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "line.txt"), encoding="utf-8") as f:
         text = f.read().strip()
-    if "\n" in text or "\r" in text:
+    if "\n" in text or "\r" in text or any(ord(c) < 32 for c in text):
         sys.exit("entry must be a single line")
     if not text or len(text) > 140:
         sys.exit("entry must be 1-140 characters")
